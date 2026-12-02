@@ -201,7 +201,11 @@ function drawSkeleton(ctx, game, lay) {
 }
 
 function drawRack(ctx, game, lay) {
-  text(ctx, 'STOLEN VOWELS — click a tile, then a slot (or just type A E I O U)', W / 2, 282, 13, COLORS.muted, '600');
+  const hasWrong = game.round.slots.some((s) => s.wrong);
+  const label = hasWrong
+    ? 'Red vowels are in the wrong spot — Backspace undoes one, CLEAR restocks the rack'
+    : 'STOLEN VOWELS — click a slot, then a tile (or just type A E I O U)';
+  text(ctx, label, W / 2, 282, 13, COLORS.muted, '600');
   for (const tile of lay.rack) {
     if (tile.used) {
       ctx.fillStyle = '#1a2140';

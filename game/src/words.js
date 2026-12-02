@@ -1,7 +1,7 @@
 // The word list for Vowel Burglar: every word the burglar can steal from.
 // Each entry is a word the player must rebuild, a clue that makes the skeleton
 // solvable, and a category shown on its chip. Rules for the list, kept by hand:
-// every word is 4 to 8 letters, holds at least two vowels (A E I O U; Y is a
+// every word is 6 to 10 letters, holds at least two vowels (A E I O U; Y is a
 // consonant here), and has no repeated consonant skeleton that another word in
 // the list shares, so a skeleton plus its clue points at exactly one word.
 export const WORDS = [

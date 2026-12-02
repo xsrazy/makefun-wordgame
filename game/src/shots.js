@@ -1,4 +1,4 @@
-// The screenshot scenes behind ?shot=start|play|end. Each one builds a real
+// The screenshot scenes behind ?shot=start|play|feedback|end. Each one builds a real
 // game state from a fixed seed and drives the real rules forward, so a frame
 // is what a short game really looks like and the same seed always gives the
 // same frame. No clock runs in a shot: the timer is frozen, so two captures
@@ -7,12 +7,12 @@ import { CONFIG } from './config.js';
 import { SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE, newGame, startGame, startRound, submit, typeVowel } from './state.js';
 
 /**
- * Set `game` to the named scene (start, play or end; any other name is start)
- * and return the screen to draw. The play scene solves the first word almost
- * completely, then places one vowel wrong on purpose, so the frame shows the
- * skeleton, a filled rack slot, the red feedback of a wrong check, and the
- * message that explains it. The end scene plays three rounds to a finish, so
- * the frame shows a real score, a real rank and real stats.
+ * Set `game` to the named scene (start, play, feedback or end; any other name
+ * is start) and return the screen to draw. The play scene fills the first two
+ * vowel slots and stops, so the frame shows a round in progress; the feedback
+ * scene rotates every vowel one slot along, so each lands wrong, and checks,
+ * so the frame shows the red feedback. The end scene plays three rounds to a
+ * finish, so the frame shows a real score, a real rank and real stats.
  */
 export function stageShot(name, game) {
   if (name === 'play') {
